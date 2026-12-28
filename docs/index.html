@@ -1,25 +1,60 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>theworker02 · v1.0.0</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Looney · Magnexis projects</title>
+<meta name="description" content="Explore Matthew Looney’s engines, languages, robotics and offline developer tools.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-</head><body>
-<header class="hero">
-<img src="logo.svg" alt="theworker02 official logo" width="96" height="96">
-<div>
-<p class="kicker sans">@theworker02/theworker02 · v1.0.0</p>
-<h1>theworker02</h1>
-<p class="lede">Building next-generation developer tools, robotics systems, languages, infrastructure, and proprietary product IP — looking to be acquired.</p>
-</div>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+<a class="brand" href="https://github.com/theworker02"><img src="logo.svg" width="36" height="36" alt="">theworker02</a>
+<nav aria-label="Profiles"><a href="https://github.com/Magnexis">Magnexis</a><a href="https://dev.to/magnexis">Writing</a><a href="https://peerlist.io/theworker02">Peerlist</a></nav>
 </header>
-<main class="wrap">
+<main>
 <section>
-<h2>Release v1.0.0</h2>
-<p>Stable documentation, official logo, badge pack, and detailed release notes.</p>
-<p><a href="https://github.com/theworker02/theworker02/releases/tag/v1.0.0">View release notes</a> ·
-<a href="https://github.com/theworker02/theworker02">Source</a></p>
+<p>Founder of Magnexis</p>
+<h1>Matthew Looney</h1>
+<p>I build tools that make software easier to understand, from tracking one slow request to simulating a city.</p>
 </section>
+<div class="tools">
+<h2 id="projects" tabindex="-1">Selected projects</h2>
+<label hidden>Find a project <input type="search" placeholder="Try Rust or robotics" aria-controls="list"></label>
+</div>
+<p id="status" role="status"></p>
+<ul id="list">
+<li><a href="https://github.com/theworker02/OpenRage"><span>Research</span> <strong>OpenRage</strong> <span>Follow a patrol car through a synthetic scene, then inspect the evidence behind each simulation rule.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/chimera"><span>Systems</span> <strong>Chimera</strong> <span>Explore the Rust packages that distribute jobs across a peer-to-peer compute mesh.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/nex-lang"><span>Languages</span> <strong>Nexus</strong> <span>Try the .nex language, its TypeScript toolchain and editor support.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/rivet"><span>Robotics</span> <strong>Rivet</strong> <span>Explore how a Raspberry Pi robot discovers hardware and handles resource limits.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/new-connectome-project"><span>Research</span> <strong>Insectome</strong> <span>Compare the neural connections of different insect species.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/CachePrism"><span>Diagnostics</span> <strong>CachePrism</strong> <span>Find the smallest useful cache for an access trace.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/HarWeigh"><span>Diagnostics</span> <strong>HARWeigh</strong> <span>Identify the host behind a slower page load.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/WheelWitness"><span>Diagnostics</span> <strong>WheelWitness</strong> <span>Compare Python wheels without installing them.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/BOMStrata"><span>Diagnostics</span> <strong>BOMStrata</strong> <span>Trace a component through a dependency graph.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/SpanResidue"><span>Diagnostics</span> <strong>SpanResidue</strong> <span>Separate concurrent work from exclusive span time.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/theworker02/WindowSeam"><span>Diagnostics</span> <strong>WindowSeam</strong> <span>Measure overlapping outages without counting downtime twice.</span><i aria-hidden="true">↗</i></a></li>
+</ul>
 </main>
-<footer class="sans">v1.0.0 · @theworker02</footer>
-</body></html>
+<footer><a href="https://github.com/theworker02?tab=repositories">All repositories ↗</a><a href="https://www.linkedin.com/in/matthew-m-looney">LinkedIn ↗</a></footer>
+<script>
+const input = document.querySelector('input');
+const items = Array.from(document.querySelectorAll('#list li'));
+input.parentElement.hidden = false;
+input.addEventListener('input', () => {
+  const query = input.value.trim().toLowerCase();
+  let count = 0;
+  for (const item of items) {
+    item.hidden = !item.textContent.toLowerCase().includes(query);
+    if (!item.hidden) count++;
+  }
+  document.getElementById('status').textContent = !query ? '' : count
+    ? count + (count === 1 ? ' match' : ' matches')
+    : 'No projects match. Try another topic or clear the search.';
+});
+</script>
+</body>
+</html>
