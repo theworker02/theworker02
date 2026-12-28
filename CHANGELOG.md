@@ -2,6 +2,10 @@
 
 All notable changes to `theworker02` are documented in this file.
 
+## Unreleased
+
+- Reorganized the profile around project walkthroughs, a task-based tool index and a compact directory. Updated the offline portfolio page.
+
 ## [1.0.0] — 2026-09-29
 
 ### Added — stable documentation & brand release
